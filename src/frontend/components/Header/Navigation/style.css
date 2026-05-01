@@ -1,0 +1,4 @@
+.categorypanel button{text-transform: capitalize !important;}
+
+/* Removed conflicting hover rules for .submenu since visibility is now controlled by React state */
+/* The submenu now uses conditional rendering based on fashionSubmenuOpen state */

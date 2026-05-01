@@ -1,0 +1,270 @@
+{
+  "api_endpoints": [
+    {
+      "name": "Get API Status",
+      "method": "GET",
+      "url": "http://localhost:8000/api",
+      "description": "Get API status and version information"
+    },
+    {
+      "name": "Create User",
+      "method": "POST",
+      "url": "http://localhost:8000/api",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "Test User",
+        "email": "test@example.com",
+        "password": "password123"
+      },
+      "description": "Create a new user account"
+    },
+    {
+      "name": "Register User",
+      "method": "POST",
+      "url": "http://localhost:8000/api/user/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "John Doe",
+        "email": "john@example.com",
+        "password": "password123"
+      },
+      "description": "Register a new user account"
+    },
+    {
+      "name": "Login User",
+      "method": "POST",
+      "url": "http://localhost:8000/api/user/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "john@example.com",
+        "password": "password123"
+      },
+      "description": "Authenticate user and get JWT token"
+    },
+    {
+      "name": "Send OTP",
+      "method": "POST",
+      "url": "http://localhost:8000/api/user/send-otp",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "john@example.com"
+      },
+      "description": "Send OTP for email verification"
+    },
+    {
+      "name": "Verify OTP",
+      "method": "POST",
+      "url": "http://localhost:8000/api/user/verify-otp",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "john@example.com",
+        "otp": "123456"
+      },
+      "description": "Verify OTP code"
+    },
+    {
+      "name": "Email Verification Check",
+      "method": "POST",
+      "url": "http://localhost:8000/api/user/email-verify",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "john@example.com"
+      },
+      "description": "Check if email is available"
+    },
+    {
+      "name": "Upload User Avatar",
+      "method": "POST",
+      "url": "http://localhost:8000/api/user/upload-avatar",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      },
+      "body": {
+        "avatar": "file://path/to/avatar.jpg"
+      },
+      "description": "Upload user avatar image (requires authentication, form-data with 'avatar' key)"
+    },
+    {
+      "name": "Get User Profile",
+      "method": "GET",
+      "url": "http://localhost:8000/api/user/profile",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjM0NTY3ODkwIiwicm9sZSI6InVzZXIiLCJpYXQiOjE1MTYyMzkwMjJ9.4Adcj3UFYzPUVaVF43FmMXPqJ6y3H6HSKfzB9j8QKZ0"
+      },
+      "description": "Get current user's profile information (requires authentication)"
+    },
+    {
+      "name": "Update User Profile",
+      "method": "PUT",
+      "url": "http://localhost:8000/api/user/profile",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjM0NTY3ODkwIiwicm9sZSI6InVzZXIiLCJpYXQiOjE1MTYyMzkwMjJ9.4Adcj3UFYzPUVaVF43FmMXPqJ6y3H6HSKfzB9j8QKZ0",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "John Doe Updated",
+        "phone": "+1234567890",
+        "address": {
+          "street": "123 Main St",
+          "city": "New York",
+          "state": "NY",
+          "zipCode": "10001",
+          "country": "USA"
+        }
+      },
+      "description": "Update user profile information (requires authentication)"
+    },
+    {
+      "name": "Change Password",
+      "method": "PUT",
+      "url": "http://localhost:8000/api/user/change-password",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjM0NTY3ODkwIiwicm9sZSI6InVzZXIiLCJpYXQiOjE1MTYyMzkwMjJ9.4Adcj3UFYzPUVaVF43FmMXPqJ6y3H6HSKfzB9j8QKZ0",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "currentPassword": "oldpassword",
+        "newPassword": "newpassword123"
+      },
+      "description": "Change user password (requires authentication)"
+    },
+    {
+      "name": "Delete User Account",
+      "method": "DELETE",
+      "url": "http://localhost:8000/api/user/delete",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjM0NTY3ODkwIiwicm9sZSI6InVzZXIiLCJpYXQiOjE1MTYyMzkwMjJ9.4Adcj3UFYzPUVaVF43FmMXPqJ6y3H6HSKfzB9j8QKZ0"
+      },
+      "description": "Delete user account (requires authentication)"
+    },
+    {
+      "name": "Get All Users (Admin)",
+      "method": "GET",
+      "url": "http://localhost:8000/api/admin/users",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbmlkMTIzIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+      },
+      "description": "Get all users (admin only)"
+    },
+    {
+      "name": "Get All Products (Admin)",
+      "method": "GET",
+      "url": "http://localhost:8000/api/admin/products",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbmlkMTIzIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+      },
+      "description": "Get all products (admin only)"
+    },
+    {
+      "name": "Get All Orders (Admin)",
+      "method": "GET",
+      "url": "http://localhost:8000/api/admin/orders",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbmlkMTIzIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+      },
+      "description": "Get all orders (admin only)"
+    },
+    {
+      "name": "Seed Sample Data (Admin)",
+      "method": "POST",
+      "url": "http://localhost:8000/api/admin/seed",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbmlkMTIzIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+      },
+      "description": "Create sample data for testing (admin only)"
+    },
+    {
+      "name": "Admin Login",
+      "method": "POST",
+      "url": "http://localhost:8000/api/admin/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "jane@example.com",
+        "password": "password123"
+      },
+      "description": "Authenticate admin user and get JWT token"
+    },
+    {
+      "name": "Admin Signup",
+      "method": "POST",
+      "url": "http://localhost:8000/api/admin/signup",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "newadmin@example.com",
+        "password": "securepassword123"
+      },
+      "description": "Create a new admin account"
+    },
+    {
+      "name": "Admin Forgot Password",
+      "method": "POST",
+      "url": "http://localhost:8000/api/admin/forgot-password",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "admin@example.com"
+      },
+      "description": "Send password reset OTP to admin email"
+    },
+    {
+      "name": "Create Admin User (Admin Only)",
+      "method": "POST",
+      "url": "http://localhost:8000/api/admin/create-admin",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbmlkMTIzIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "New Admin User",
+        "email": "newadmin@example.com",
+        "password": "securepassword123"
+      },
+      "description": "Create a new admin user (requires admin authentication)"
+    },
+    {
+      "name": "Set Admin Password (Admin Only)",
+      "method": "POST",
+      "url": "http://localhost:8000/api/admin/set-password",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbmlkMTIzIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "currentPassword": "oldpassword123",
+        "newPassword": "newsecurepassword123",
+        "adminId": "optional_admin_id_to_change_another_admins_password"
+      },
+      "description": "Change admin password (requires admin authentication, adminId optional for changing other admin passwords)"
+    },
+    {
+      "name": "Server Status",
+      "method": "GET",
+      "url": "http://localhost:8000/",
+      "description": "Basic server status check"
+    }
+  ],
+  "notes": [
+    "Replace YOUR_JWT_TOKEN_HERE with actual JWT token from login response",
+    "Replace YOUR_ADMIN_JWT_TOKEN_HERE with admin JWT token",
+    "Server runs on port 8000 by default",
+    "All protected routes require Authorization header with Bearer token",
+    "Admin routes require admin-level JWT token"
+  ]
+}

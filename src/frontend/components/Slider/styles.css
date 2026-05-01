@@ -1,0 +1,86 @@
+/* Swiper styles for HomeSlider */
+
+.slider-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.mySwiper {
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+}
+
+@media (min-width: 640px) {
+  .mySwiper {
+    min-height: 350px;
+  }
+}
+
+@media (min-width: 768px) {
+  .mySwiper {
+    min-height: 400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mySwiper {
+    min-height: 500px;
+  }
+}
+
+.mySwiper .swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Slider Images - show full size */
+.mySwiper .swiper-slide .slider-img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+}
+
+.mySwiper .swiper-slide img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+}
+
+/* Navigation arrows */
+.mySwiper .swiper-button-next,
+.mySwiper .swiper-button-prev {
+  color: #333;
+  background: rgba(255, 255, 255, 0.9);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 8px;
+}
+
+.mySwiper .swiper-button-next:after,
+.mySwiper .swiper-button-prev:after {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.mySwiper .swiper-pagination-bullet {
+  background: #666;
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+  background: #333;
+}

@@ -1,0 +1,5 @@
+- [ ] Rename directory 'componets' to 'components'
+- [ ] Update import path in src/Pages/Home/Home.jsx
+- [ ] Update import path in src/App.jsx
+- [ ] Update content path in tailwind.config.js
+- [ ] Run development server to verify changes

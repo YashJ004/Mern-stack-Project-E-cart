@@ -1,0 +1,102 @@
+/* Swiper styles for HomeCatslider */
+
+.HomeCatslider {
+  margin: 0;
+  padding: 10px 0;
+  width: 100%;
+}
+
+.HomeCatslider .container {
+  max-width: 100%;
+  padding: 0 10px;
+  margin: 0;
+}
+
+.mySwiper {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  margin: 0;
+}
+
+.mySwiper .swiper-slide {
+  text-align: center;
+  font-size: 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  min-height: 100px;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  width: auto;
+  margin: 0;
+}
+
+.mySwiper .swiper-slide:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.mySwiper .swiper-slide .item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Category Image - show at original size */
+.mySwiper .swiper-slide .cat-img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.mySwiper .swiper-slide img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.mySwiper .swiper-slide h3 {
+  margin: 4px 0 0 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  width: 100%;
+}
+
+/* Navigation arrows */
+.mySwiper .swiper-button-next,
+.mySwiper .swiper-button-prev {
+  color: #333;
+  background: rgba(255, 255, 255, 0.9);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.mySwiper .swiper-button-next:after,
+.mySwiper .swiper-button-prev:after {
+  font-size: 14px;
+  font-weight: bold;
+}
